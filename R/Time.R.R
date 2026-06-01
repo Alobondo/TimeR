@@ -60,6 +60,7 @@ Time.R_calc <- function(data, plot_watershed = FALSE, plot_formulas = FALSE) {
     tc_scs <- (3.42 * L^0.8 * ((1000 / CN) - 9)^0.7 / S^0.5) / 60 # SCS
     Vmed <- ifelse(paved == F, 16.1345 * sqrt(S / 100), 20.3282 * sqrt(S / 100)) # Average velocity (USDA - Urban Hydrology for Small Watersheds - PAG 163 (1986))
     tc_USNavy <- 1 / 3.6 * L / (Vmed * 0.3048) # US Navy
+    tc_FAA <- (3.26 * (1.1 - n_man) * sqrt(L) / (100*S)^0.33) / 60 # Federal Aviation Agency
 
     # tl
     tl_ner <- 2.8 * (L / (S / 100 * 1000)^0.5)^0.47 # NERC (re-using NERC for consistency with original script)
@@ -72,10 +73,11 @@ Time.R_calc <- function(data, plot_watershed = FALSE, plot_formulas = FALSE) {
                          method = c('Bransby_Williams', 'Kirpich', 'Kerby', 'Johnstone_Cross',
                                     'California', 'Clark', 'Giandotti', 'Passini',
                                     'Temez', 'Perez', 'Pilgrim', 'USBR',
-                                    'Valencia_Zuluaga', 'Ventura_Heras', 'SCS', 'USNavy'),
+                                    'Valencia_Zuluaga', 'Ventura_Heras', 'SCS', 'USNavy',
+                                    'Federal Aviation Agency'),
                          time = round(c(tc_brw, tc_krp, tc_krb, tc_jhc, tc_clf, tc_clk, tc_gnd,
                                         tc_psn, tc_tmz, tc_prz, tc_plg, tc_usb, tc_val, tc_vnt,
-                                        tc_scs, tc_USNavy), 6))
+                                        tc_scs, tc_USNavy, tc_FAA), 6))
 
     tab_tl <- data.frame(type = 'Tl',
                          method = c('NERC', 'Mimikou', 'Watt-Chow', 'Haktanir-Sezen', 'SCS'),

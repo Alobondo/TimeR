@@ -300,6 +300,84 @@ documentation or submit a recommendation, you can do it <a href="https://github.
 <h2>Keywords</h2>
 <p>Hydrology, R package, Time of Concentration, Lag Time, Watersheds</p>
 </div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<p><strong>Time of Concentration Methods</strong></p>
+<ul>
+<li>Bransby-Williams: Bransby-Williams, G. (1922). Discussion of “Flood
+Discharges”. Proceedings of the ICE, London.</li>
+<li>Kirpich: Kirpich, Z.P. (1940). Time of Concentration of Small
+Agricultural Watersheds. Civil Engineering, 10(6): 362.</li>
+<li>Kerby: Kerby, W.S. (1959). Time of Concentration for Overland Flow.
+Civil Engineering, ASCE, 29(3): 174.</li>
+<li>Johnstone-Cross: Johnstone, D., &amp; Cross, W.P. (1949). Elements
+of Applied Hydrology. New York: Ronald Press.</li>
+<li>California Culverts Practice: California Division of Highways
+(1942). Hydraulic Design of Highway Culverts. California Department of
+Public Works.</li>
+<li>Clark: Clark, C.O. (1945). Storage and the Unit Hydrograph.
+Transactions of the American Geophysical Union, 20: 141–150.</li>
+<li>Giandotti: Giandotti, M. (1934). Previsione delle piene e delle
+magre dei corsi d’acqua. Annali dei lavori pubblici, 72: 449–479.</li>
+<li>Passini: Passini, F. (1972). Manual de Hidrología Aplicada.
+Ministerio de Obras Públicas, España.</li>
+<li>Temez: Témez, J.R. (1978). Cálculo Hidrometeorológico de Caudales
+Máximos en Pequeñas Cuencas Naturales. Dirección General de Carreteras,
+Madrid.</li>
+<li>Pérez: Pérez, G. (1962). Método para el cálculo del tiempo de
+concentración en cuencas pequeñas. Revista de Obras Públicas,
+España.</li>
+<li>Pilgrim: Pilgrim, D.H. (1977). Isochrones of Travel Time and
+Distribution of Flood Storage from a Tracer Study on a Small Watershed.
+Water Resources Research, 13(3): 587–595.</li>
+<li>USBR (U.S. Bureau of Reclamation): Bureau of Reclamation (1973).
+Design of Small Dams. U.S. Department of the Interior, Washington,
+D.C.</li>
+<li>Valencia-Zuluaga: Valencia-Zuluaga, F. (1983). Método empírico para
+el cálculo del tiempo de concentración en cuencas colombianas.
+Universidad Nacional de Colombia.</li>
+<li>Ventura-Heras: Ventura, J., &amp; Heras, J. (1964). Método empírico
+para el cálculo del tiempo de concentración en cuencas mediterráneas.
+Revista de Obras Públicas, España.</li>
+<li>SCS (Soil Conservation Service): SCS (1972, 1986). National
+Engineering Handbook, Section 4 Hydrology; and Technical Release 55:
+Urban Hydrology for Small Watersheds. USDA, Washington, D.C.</li>
+<li>US Navy: U.S. Navy (1972). Design Manual DM-26: Runoff from Small
+Drainage Areas. Naval Facilities Engineering Command.</li>
+<li>Federal Aviation Administration (1970). Advisory circular on airport
+drainage. Washington, DC: DOT.</li>
+</ul>
+<p><strong>Lag Time Methods</strong></p>
+<ul>
+<li>NERC: Natural Environment Research Council (1975). Flood Studies
+Report. London: NERC.</li>
+<li>Mimikou: Mimikou, M. (1984). Lag Time Estimation in Greek
+Catchments. Journal of Hydrology, 70: 231–246.</li>
+<li>Watt–Chow: Watt, W.E., &amp; Chow, K.C.A. (1985). A General
+Expression for Basin Lag Time. Canadian Journal of Civil Engineering,
+12(2): 294–300.</li>
+<li>Haktanir–Sezen: Haktanir, T., &amp; Sezen, N. (1990). Flood
+Frequency Analysis of Turkish Rivers. Hydrological Sciences Journal,
+35(2): 167–178.</li>
+<li>SCS Lag Equation: Mockus, V. (1957). Hydrology. In: National
+Engineering Handbook, Section 4 Hydrology. USDA Soil Conservation
+Service.</li>
+</ul>
+</div>
+<div id="example" class="section level2">
+<h2>Example</h2>
+<pre><code># Read example data
+data &lt;- read.csv(&quot;https://raw.githubusercontent.com/Alobondo/Time.R/refs/heads/main/data/Example_TimeR.csv&quot;, sep = &quot;,&quot;)
+
+# Convert area to numeric
+data$Area_km2 &lt;- as.numeric(data$Area_km2)
+
+# Apply Time.R functions
+Time.R::Time.R_calc(data, plot_watershed = FALSE, plot_formulas = FALSE)
+Time.R::Time.R_calc(data, plot_watershed = FALSE, plot_formulas = TRUE)
+Time.R::Time.R_calc(data, plot_watershed = TRUE, plot_formulas = FALSE)
+</code></pre>
+</div>
 
 
 
